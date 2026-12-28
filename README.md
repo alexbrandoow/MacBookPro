@@ -27,3 +27,7 @@ Para ver um nível específico, use `?nivel=alto`, `?nivel=medio` ou `?nivel=lev
 Se mudar cena, câmera ou modelo, gere de novo as imagens do nível leve: `npm run quadros`, com o `npm run dev` ligado na porta 5173 e o Microsoft Edge instalado.
 
 Os preços ilustrativos ficam em `src/main.ts` (`PRICES`).
+
+## Publicar
+
+Cada envio para `main` publica o site no GitHub Pages (`.github/workflows/publicar.yml`). Na primeira vez, ative em Settings > Pages > Source: GitHub Actions.
