@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nuvo: a tela está apagada</title>
+  <meta name="description" content="Nuvo, um notebook conceitual com tela OLED sensível ao toque. Encoste na tela para acender.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9'/%3E%3Cpath transform='translate(6 6)' d='M3 3h1a9 9 0 0 1 9 9v13H3zM25 25h-1a9 9 0 0 1-9-9V3h10z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    document.documentElement.classList.add('js');
+    // se algo travar o carregamento, a página abre mesmo assim
+    setTimeout(function () { document.documentElement.classList.add('pronto') }, 12000);
+  </script>
+</head>
+<body>
+  <a class="pular" href="#comprar">Ir para a compra</a>
+  <canvas id="palco" aria-hidden="true"></canvas>
+  <div class="veu" aria-hidden="true"></div>
+
+  <p class="carga" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100"><span>0</span>%</p>
+
+  <header class="topo">
+    <p class="marca"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 3h1a9 9 0 0 1 9 9v13H3zM25 25h-1a9 9 0 0 1-9-9V3h10z"/></svg>Nuvo</p>
+    <p>Projeto conceitual</p>
+    <a href="#comprar">Comprar</a>
+  </header>
+
+  <nav class="indice" aria-label="Cenas">
+    <span class="linha" aria-hidden="true"></span>
+    <ol>
+      <li><a href="#apagado">Apagado</a></li>
+      <li><a href="#toque">Toque</a></li>
+      <li><a href="#pixel">Pixel</a></li>
+      <li><a href="#chip">Chip</a></li>
+      <li><a href="#corpo">Corpo</a></li>
+      <li><a href="#bateria">Bateria</a></li>
+      <li><a href="#escolha">Escolha</a></li>
+      <li><a href="#comprar">Comprar</a></li>
+      <li><a href="#fim">Fim</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="cena on" id="apagado" style="--h:1.3">
+      <div class="quadro abertura">
+        <p class="frase">A tela está apagada. <span>Encoste&nbsp;nela.</span></p>
+        <button id="acender" type="button" aria-label="Acender a tela"></button>
+        <h1>Nuvo</h1>
+      </div>
+    </section>
+
+    <section class="cena" id="toque" style="--h:2.6">
+      <div class="quadro">
+        <h2>Um toque e&nbsp;a&nbsp;tela&nbsp;acende.</h2>
+        <p>O sensor fica dentro do painel: o&nbsp;dedo encosta direto na&nbsp;imagem.</p>
+      </div>
+    </section>
+
+    <section class="cena escura" id="pixel" style="--h:3.2">
+      <div class="quadro">
+        <h2>De perto, o&nbsp;preto é&nbsp;silêncio.</h2>
+        <p>Cada pixel tem luz própria e se apaga quando a&nbsp;cena pede&nbsp;preto.</p>
+        <dl class="dados">
+          <div><dt>no pico</dt><dd>2.000&nbsp;nits</dd></div>
+          <div><dt>no mínimo</dt><dd>1&nbsp;nit</dd></div>
+          <div><dt>de contraste</dt><dd>10.000.000:1</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cena" id="chip" style="--h:3.2">
+      <div class="quadro">
+        <h2>Alguém precisa acender seis milhões&nbsp;deles.</h2>
+        <p>Até 120 vezes por segundo, essa conta é&nbsp;do&nbsp;chip.</p>
+        <fieldset class="chips">
+          <legend class="so-leitor">Chip</legend>
+          <label><input type="radio" name="chip" value="pro" checked><span><b>N20</b>GPU de 20 núcleos<br>307&nbsp;GB/s de memória</span></label>
+          <label><input type="radio" name="chip" value="max"><span><b>N40</b>GPU de 40 núcleos<br>614&nbsp;GB/s de memória</span></label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="cena" id="corpo" style="--h:3.8">
+      <div class="quadro">
+        <h2>E tudo isso se&nbsp;fecha em&nbsp;1,5&nbsp;cm.</h2>
+        <p>Tela, chip, bateria e seis <span class="junto">alto-falantes</span> em&nbsp;1,38&nbsp;kg.</p>
+      </div>
+    </section>
+
+    <section class="cena" id="bateria" style="--h:3.2">
+      <div class="quadro">
+        <h2>Saiu de casa sem&nbsp;o&nbsp;carregador.</h2>
+        <p>São até 22 horas de vídeo no de 14 polegadas e&nbsp;até&nbsp;24 no&nbsp;de&nbsp;16.</p>
+        <div class="dia" aria-hidden="true">
+          <p><b id="horas">0</b> h</p>
+          <div class="regua"><i id="horas-barra"></i><span style="left:91.667%">14″</span><span style="left:100%">16″</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cena" id="escolha" style="--h:2.6">
+      <div class="quadro">
+        <div class="giro" tabindex="0" role="application" aria-label="Nuvo em 3D. Use as setas para girar."></div>
+        <h2>Agora ele é seu para&nbsp;girar.</h2>
+        <p>14 ou 16 polegadas. Preto ou&nbsp;prateado.</p>
+        <div class="opcoes">
+          <fieldset>
+            <legend class="so-leitor">Tamanho</legend>
+            <label><input type="radio" name="size" value="14" checked><span>14″</span></label>
+            <label><input type="radio" name="size" value="16"><span>16″</span></label>
+          </fieldset>
+          <fieldset>
+            <legend class="so-leitor">Cor</legend>
+            <label><input type="radio" name="finish" value="preto" checked><span class="cor" style="--c:#2b2b2e"><em class="so-leitor">Preto</em></span></label>
+            <label><input type="radio" name="finish" value="prata"><span class="cor" style="--c:#d5d6d8"><em class="so-leitor">Prateado</em></span></label>
+          </fieldset>
+        </div>
+        <p class="medidas" aria-live="polite"><span id="medida-0">31,08 × 21,63 cm</span><span id="medida-1">1,5 cm</span><span id="medida-2">1,38 kg</span></p>
+      </div>
+    </section>
+
+    <section class="cena" id="comprar" style="--h:2.4">
+      <div class="quadro">
+        <div class="giro" tabindex="0" role="application" aria-label="Nuvo em 3D. Use as setas para girar."></div>
+        <h2>Falta só&nbsp;levar.</h2>
+        <p id="pedido" aria-live="polite">14 polegadas, preto, com chip N20</p>
+        <p class="dica">Arraste para&nbsp;girar.</p>
+        <div class="opcoes">
+          <fieldset>
+            <legend class="so-leitor">Tamanho</legend>
+            <label><input type="radio" name="size-compra" value="14" checked><span>14″</span></label>
+            <label><input type="radio" name="size-compra" value="16"><span>16″</span></label>
+          </fieldset>
+          <fieldset>
+            <legend class="so-leitor">Chip</legend>
+            <label><input type="radio" name="chip-compra" value="pro" checked><span>N20</span></label>
+            <label><input type="radio" name="chip-compra" value="max"><span>N40</span></label>
+          </fieldset>
+          <fieldset>
+            <legend class="so-leitor">Cor</legend>
+            <label><input type="radio" name="finish-compra" value="preto" checked><span class="cor" style="--c:#2b2b2e"><em class="so-leitor">Preto</em></span></label>
+            <label><input type="radio" name="finish-compra" value="prata"><span class="cor" style="--c:#d5d6d8"><em class="so-leitor">Prateado</em></span></label>
+          </fieldset>
+        </div>
+        <div class="compra">
+          <p aria-live="polite"><small>a partir de</small>R$&nbsp;<span id="preco">34.999</span></p>
+          <button class="botao" id="botao-comprar" type="button">Comprar</button>
+          <p class="aviso" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cena" id="fim" style="--h:1.7">
+      <div class="quadro fecho">
+        <h2>Fechou a tampa, apagou&nbsp;a&nbsp;luz.</h2>
+        <button id="de-novo" type="button">Acender de novo</button>
+        <footer>
+          <p>Nuvo é um produto fictício. Nome, preços e especificações são&nbsp;ilustrativos.</p>
+          <p>Desenho inspirado no MacBook Pro, sem vínculo com a&nbsp;Apple.</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

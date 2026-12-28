@@ -1,0 +1,5 @@
+node_modules
+dist
+src/fontes/*.woff2
+.claude
+*.log
